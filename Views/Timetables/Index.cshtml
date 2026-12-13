@@ -1,0 +1,159 @@
+@model ApolloSecondaryStudentPortal.Models.ViewModels.TimetableFilterViewModel
+@{
+    ViewData["Title"] = "Timetables";
+}
+
+<!-- Page Header -->
+<div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h1 class="display-4 text-white animated slideInDown mb-4">Timetables</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="/school/index.html" class="text-white">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Timetables</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-6">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width:600px;">
+            <h6 class="text-primary text-uppercase mb-2">Academic</h6>
+            <h1 class="display-6 mb-4">School Timetables</h1>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close alert"></button>
+            </div>
+        }
+
+        <!-- Filter Form -->
+        <div class="bg-light rounded p-4 mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <form method="get" asp-action="Index">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-3">
+                        <label for="grade" class="form-label fw-semibold" style="color:var(--dark);">Grade</label>
+                        <select id="grade" name="grade" class="form-select border-0">
+                            <option value="">All Grades</option>
+                            @foreach (var g in Model.AvailableGrades)
+                            {
+                                <option value="@g" selected="@(Model.Grade == g ? "selected" : null)">@g</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="year" class="form-label fw-semibold" style="color:var(--dark);">Year</label>
+                        <select id="year" name="year" class="form-select border-0">
+                            <option value="">All Years</option>
+                            @foreach (var y in Model.AvailableYears)
+                            {
+                                <option value="@y" selected="@(Model.Year == y ? "selected" : null)">@y</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="term" class="form-label fw-semibold" style="color:var(--dark);">Term</label>
+                        <select id="term" name="term" class="form-select border-0">
+                            <option value="">All Terms</option>
+                            @foreach (var t in Model.AvailableTerms)
+                            {
+                                <option value="@t" selected="@(Model.Term == t ? "selected" : null)">@t</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1 py-3">
+                            <i class="fa fa-search me-1" aria-hidden="true"></i>Search
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary py-3"
+                           title="Clear filters" aria-label="Clear filters">
+                            <i class="fa fa-times" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        @if (!Model.Results.Any())
+        {
+            <div class="text-center py-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-4"
+                     style="width:80px;height:80px;background-color:var(--primary);">
+                    <i class="fa fa-calendar-times fa-2x text-white" aria-hidden="true"></i>
+                </div>
+                <h4 style="color:var(--dark);">No timetables found</h4>
+                <p class="text-muted">Try adjusting your filters above.</p>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-4 wow fadeInUp" data-wow-delay="0.1s">
+                Showing <strong>@Model.Results.Count</strong> timetable@(Model.Results.Count == 1 ? "" : "s")
+            </p>
+
+            <div class="row g-4 wow fadeInUp" data-wow-delay="0.1s">
+                @foreach (var timetable in Model.Results)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="bg-white rounded shadow-sm h-100 overflow-hidden">
+
+                            <!-- Card Header -->
+                            <div class="p-3 text-white" style="background-color:var(--primary);">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold fs-5">@timetable.Grade</span>
+                                    <span class="badge bg-white text-dark">@timetable.Year</span>
+                                </div>
+                                <div class="small mt-1">@timetable.Term</div>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-4">
+                                @if (!string.IsNullOrWhiteSpace(timetable.Description))
+                                {
+                                    <p class="text-muted small mb-3">@timetable.Description</p>
+                                }
+
+                                <div class="d-flex align-items-center text-muted small mb-4">
+                                    <i class="far fa-calendar me-2" aria-hidden="true"></i>
+                                    Uploaded: @timetable.UploadedDate.ToString("dd MMM yyyy")
+                                </div>
+
+                                @if (timetable.HasFile)
+                                {
+                                    <a asp-action="Download"
+                                       asp-route-rowKey="@timetable.RowKey"
+                                       class="btn btn-primary w-100 py-2"
+                                       aria-label="Download @timetable.Term timetable"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        <i class="fa fa-download me-2" aria-hidden="true"></i>Download Timetable
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn w-100 py-2" disabled
+                                            style="border:1px solid var(--light);color:var(--light);">
+                                        <i class="fa fa-times me-2" aria-hidden="true"></i>No File Available
+                                    </button>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</div>

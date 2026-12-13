@@ -1,0 +1,225 @@
+﻿/* =========================================
+   APOLLO CUSTOM CHATBOT WIDGET
+   ========================================= */
+
+#apollo-chat-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 99999;
+    font-family: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+/* The Launcher Button */
+.apollo-chat-launcher {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #274c77, #1b3552);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(39, 76, 119, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid white;
+    position: relative;
+}
+
+    .apollo-chat-launcher:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 25px rgba(39, 76, 119, 0.6);
+    }
+
+    .apollo-chat-launcher i {
+        font-size: 28px;
+    }
+
+/* The little green "online" dot */
+.apollo-chat-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #10b981;
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* The Chat Window (Hidden by default) */
+.apollo-chat-window {
+    position: absolute;
+    bottom: 85px;
+    left: 0;
+    width: 340px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none; /* Hidden until clicked */
+    flex-direction: column;
+    transform-origin: bottom left;
+    animation: chatOpen 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    border: 1px solid #e2e8f0;
+}
+
+@keyframes chatOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Window Header */
+.apollo-chat-header {
+    background: linear-gradient(135deg, #274c77, #1b3552);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .apollo-chat-header h5 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+    }
+
+    .apollo-chat-header p {
+        margin: 0;
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+
+.apollo-chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+    .apollo-chat-close:hover {
+        opacity: 1;
+    }
+
+/* Chat Body */
+.apollo-chat-body {
+    padding: 20px;
+    height: 300px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+}
+
+/* Messages */
+.chat-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-msg.bot {
+    background: white;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.chat-msg.user {
+    background: #274c77;
+    color: white;
+    border-bottom-right-radius: 2px;
+    align-self: flex-end;
+}
+
+/* Chat Input Area */
+.apollo-chat-input-area {
+    display: flex;
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+}
+
+    .apollo-chat-input-area input {
+        flex: 1;
+        border: 1px solid #cbd5e1;
+        border-radius: 20px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .apollo-chat-input-area input:focus {
+            border-color: #274c77;
+        }
+
+    .apollo-chat-input-area button {
+        background: #274c77;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        margin-left: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, transform 0.1s;
+    }
+
+        .apollo-chat-input-area button:hover {
+            background: #1b3552;
+        }
+
+        .apollo-chat-input-area button:active {
+            transform: scale(0.95);
+        }

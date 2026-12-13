@@ -1,0 +1,482 @@
+﻿@{
+    ViewData["Title"] = "Notification Preferences";
+    var vapidKey = ViewBag.VapidKey ?? "";
+}
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h1 class="display-4 text-white animated slideInDown mb-4">Notification Preferences</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+                <li class="breadcrumb-item"><a href="/Home/Notices" class="text-white">Notices</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Preferences</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+<!-- Notification Preferences Section Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row wow fadeInUp" data-wow-delay="0.1s">
+            <div class="col-lg-8 mx-auto">
+                <div class="bg-white rounded shadow-sm p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width:70px;height:70px;">
+                            <i class="fas fa-bell fa-2x"></i>
+                        </div>
+                        <h2 class="mt-3 mb-1">Notification Preferences</h2>
+                        <p class="text-muted">Select the notifications you'd like to receive from Apollo School.</p>
+                    </div>
+
+                    <div id="foregroundAlertContainer"></div>
+
+                    <form id="preferencesForm">
+
+                        <!-- Grade Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="fas fa-user-graduate text-primary me-2"></i>Select your child's grade(s):
+                            </label>
+                            <div class="row g-2">
+                                @foreach (var grade in new[] { "8", "9", "10", "11", "12" })
+                                {
+                                    <div class="col-6 col-sm-4 col-md-3">
+                                        <div class="form-check bg-light rounded p-3 border hover-shadow transition-all d-flex align-items-center" style="cursor:pointer;border-color:#e9ecef;gap:10px;">
+                                            <input class="form-check-input grade-checkbox" type="checkbox" value="@grade" id="grade_@grade" style="margin:0;flex-shrink:0;">
+                                            <label class="form-check-label fw-medium" for="grade_@grade" style="margin:0;cursor:pointer;">Grade @grade</label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <small class="text-muted d-block mt-2">
+                                <i class="far fa-circle text-primary" style="font-size:8px;vertical-align:middle;margin-right:6px;"></i>
+                                Select all grades that apply to your children.
+                            </small>
+                        </div>
+
+                        <!-- Notices Toggle -->
+                        <div class="mb-4">
+                            <div class="bg-light rounded p-3 border" style="border-color:#e9ecef;">
+                                <div class="form-check d-flex align-items-center gap-3">
+                                    <input class="form-check-input" type="checkbox" id="receiveNotices" checked style="width:20px;height:20px;cursor:pointer;margin:0;flex-shrink:0;">
+                                    <label class="form-check-label fw-semibold" for="receiveNotices" style="cursor:pointer;margin:0;">
+                                        <i class="fas fa-newspaper text-primary me-2"></i>
+                                        School Notices &amp; Announcements
+                                        <span class="text-muted fw-normal d-block d-sm-inline">
+                                            — general notices, events, and important announcements.
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Row -->
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary px-5 py-3" id="saveButton">
+                                <i class="fas fa-save me-2"></i>Save Preferences
+                            </button>
+                            <div id="permissionStatus"></div>
+                        </div>
+
+                    </form>
+
+                    <!-- Status Message -->
+                    <div id="statusMessage" class="status-message mt-3"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Notification Preferences Section End -->
+@section Styles {
+    <style>
+        .hover-shadow:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: var(--primary) !important;
+        }
+
+        .transition-all {
+            transition: all 0.2s ease;
+        }
+
+        .form-check:has(.grade-checkbox:checked) {
+            background: #e3edf6 !important;
+            border-color: var(--primary) !important;
+        }
+
+            .form-check:has(.grade-checkbox:checked) label {
+                color: var(--primary);
+                font-weight: 600;
+            }
+
+        .form-check .grade-checkbox {
+            accent-color: var(--primary);
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .status-message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+            .status-message.success {
+                display: block;
+                background: #dff0e6;
+                color: #1b4a33;
+                border-left-color: #2b7a4b;
+            }
+
+            .status-message.error {
+                display: block;
+                background: #fce4e8;
+                color: #8f2a36;
+                border-left-color: #c74a5a;
+            }
+
+            .status-message.info {
+                display: block;
+                background: #e0edf7;
+                color: #1b4d6b;
+                border-left-color: #3178a6;
+            }
+
+        .permission-status .alert {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef3f9;
+            color: #1d3a57;
+            border: 1px solid #d3e0ec;
+            margin: 0;
+        }
+
+        .permission-status .alert-success {
+            background: #dff0e6;
+            border-color: #b6d7c8;
+            color: #1b4a33;
+        }
+
+        .permission-status .alert-danger {
+            background: #fce4e8;
+            border-color: #f3cdd2;
+            color: #8f2a36;
+        }
+
+        .permission-status .alert-info {
+            background: #e0edf7;
+            border-color: #c3d9ec;
+            color: #1b4d6b;
+        }
+
+        .incoming-alert {
+            background: #e7f0fa;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border: 1px solid #c8ddec;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .incoming-alert strong {
+                color: #10344f;
+            }
+
+            .incoming-alert .btn-close {
+                background: transparent;
+                border: none;
+                font-size: 20px;
+                line-height: 1;
+                color: #3a5f7a;
+                cursor: pointer;
+                padding: 0 4px;
+            }
+
+        @@media (max-width: 576px) {
+            .permission-status .alert
+
+        {
+            font-size: 13px;
+            padding: 6px 12px;
+        }
+
+        .bg-white.rounded.shadow-sm.p-4.p-md-5 {
+            padding: 1.25rem !important;
+        }
+
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // ============================================
+        // FIREBASE CONFIGURATION
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "@ViewBag.FirebaseApiKey",
+            authDomain: "@ViewBag.FirebaseAuthDomain",
+            projectId: "@ViewBag.FirebaseProjectId",
+            storageBucket: "@ViewBag.FirebaseStorageBucket",
+            messagingSenderId: "@ViewBag.FirebaseMessagingSenderId",
+            appId: "@ViewBag.FirebaseAppId"
+        };
+
+        const vapidKey = "@ViewBag.VapidKey";
+        const staffPortalBase = "@ViewBag.StaffPortalBaseUrl";
+
+        // ============================================
+        // INITIALIZE FIREBASE
+        // ============================================
+        firebase.initializeApp(firebaseConfig);
+        const messaging = firebase.messaging();
+
+        // ============================================
+        // DOM REFERENCES
+        // ============================================
+        const form = document.getElementById('preferencesForm');
+        const saveButton = document.getElementById('saveButton');
+        const statusDiv = document.getElementById('statusMessage');
+        const permissionStatus = document.getElementById('permissionStatus');
+        const gradeCheckboxes = document.querySelectorAll('.grade-checkbox');
+        const receiveNoticesCheckbox = document.getElementById('receiveNotices');
+        const alertContainer = document.getElementById('foregroundAlertContainer');
+
+        // ============================================
+        // CHECK PERMISSION STATUS
+        // ============================================
+        function updatePermissionStatus() {
+            if (!('Notification' in window)) {
+                permissionStatus.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Browser does not support notifications.
+                    </div>`;
+                return;
+            }
+
+            const status = Notification.permission;
+            let message = '';
+            let className = '';
+
+            switch (status) {
+                case 'granted':
+                    message = '✅ Notifications are enabled. You will receive updates from Apollo School.';
+                    className = 'alert-success';
+                    break;
+                case 'denied':
+                    message = '❌ Notifications are blocked. Please enable notifications in your browser settings.';
+                    className = 'alert-danger';
+                    break;
+                default:
+                    message = '🔔 Click "Save Preferences" to enable notifications.';
+                    className = 'alert-info';
+            }
+
+            permissionStatus.innerHTML = `
+                <div class="alert ${className}">
+                    ${message}
+                </div>`;
+        }
+
+        updatePermissionStatus();
+
+        // ============================================
+        // LOAD EXISTING PREFERENCES
+        // ============================================
+        async function loadPreferences() {
+            try {
+                const token = await getToken();
+                if (!token) {
+                    return;
+                }
+
+                const response = await fetch(staffPortalBase + '/api/subscription/getpreferences', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: token })
+                });
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+                if (data.exists && data.grades) {
+                    gradeCheckboxes.forEach(cb => {
+                        cb.checked = data.grades.includes(cb.value);
+                    });
+                    receiveNoticesCheckbox.checked = data.receiveNotices !== false;
+                }
+            } catch (error) {
+                console.error('Error loading preferences:', error);
+            }
+        }
+
+        // ============================================
+        // GET FCM TOKEN
+        // ============================================
+                async function getToken() {
+            try {
+                if (!('Notification' in window) || Notification.permission !== 'granted') {
+                    return null;
+                }
+
+                // 1. Explicitly register the service worker at the /student/ path
+                const swUrl = '/student/firebase-messaging-sw.js';
+                const registration = await navigator.serviceWorker.register(swUrl);
+
+                // 2. Wait for it to be ready
+                await navigator.serviceWorker.ready;
+
+                // 3. Get the token using that specific registration
+                const token = await messaging.getToken({
+                    vapidKey: vapidKey,
+                    serviceWorkerRegistration: registration
+                });
+
+                return token;
+            } catch (error) {
+                console.error('Error getting FCM token:', error);
+                return null;
+            }
+        }
+        // ============================================
+        // SAVE PREFERENCES
+        // ============================================
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            statusDiv.className = 'status-message info';
+            statusDiv.textContent = '⏳ Saving preferences...';
+            statusDiv.style.display = 'block';
+            saveButton.disabled = true;
+
+            try {
+                if (!('Notification' in window)) {
+                    showStatus('error', 'Your browser does not support notifications.');
+                    return;
+                }
+
+                if (Notification.permission !== 'granted') {
+                    const permission = await Notification.requestPermission();
+                    if (permission !== 'granted') {
+                        showStatus('error', 'Notification permission denied. Please allow notifications in your browser settings.');
+                        updatePermissionStatus();
+                        return;
+                    }
+                }
+
+                const token = await getToken();
+                if (!token) {
+                    showStatus('error', 'Unable to get registration token. Please refresh and try again.');
+                    return;
+                }
+
+                const grades = [];
+                gradeCheckboxes.forEach(cb => {
+                    if (cb.checked) grades.push(cb.value);
+                });
+                const receiveNotices = receiveNoticesCheckbox.checked;
+
+                const response = await fetch(staffPortalBase + '/api/subscription/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: token,
+                        grades: grades,
+                        receiveNotices: receiveNotices,
+                        deviceInfo: navigator.userAgent
+                    })
+                });
+
+                if (response.ok) {
+                    showStatus('success', '✅ Preferences saved successfully!');
+                    updatePermissionStatus();
+                } else {
+                    const error = await response.json();
+                    showStatus('error', '❌ Failed to save preferences: ' + (error.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error saving preferences:', error);
+                showStatus('error', '❌ Network error. Please try again.');
+            } finally {
+                saveButton.disabled = false;
+            }
+        });
+
+        // ============================================
+        // UTILITY: Show Status Message
+        // ============================================
+        function showStatus(type, message) {
+            statusDiv.className = `status-message ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            if (type !== 'success') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 10000);
+            }
+        }
+
+        // ============================================
+        // HANDLE MESSAGES WHEN APP IS IN FOREGROUND
+        // ============================================
+                messaging.onMessage((payload) => {
+            console.log('📨 Foreground message received:', payload);
+
+            // Read from payload.data instead of payload.notification
+            const data = payload.data;
+            if (data) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'incoming-alert';
+                alertDiv.innerHTML = `
+                    <span><strong>${data.title || 'New Update'}</strong> — ${data.body || ''}</span>
+                    <button class="btn-close" type="button" aria-label="Dismiss">&times;</button>
+                `;
+                const closeBtn = alertDiv.querySelector('.btn-close');
+                closeBtn.addEventListener('click', () => { alertDiv.remove(); });
+                alertContainer.prepend(alertDiv);
+            }
+        });
+
+         // ============================================
+        // iOS DETECTION & INSTALL PROMPT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+            // If they are on an iPhone/iPad and NOT using the Home Screen app
+            if (isIOS && !isStandalone) {
+                const alertHtml = `
+                    <div class="alert alert-warning text-center mb-4" style="border-left: 4px solid #ffc107;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>iOS Users:</strong> To receive push notifications, you must tap the <strong>Share</strong> button in Safari and select <strong>"Add to Home Screen"</strong>. Notifications do not work inside the standard Safari browser.
+                    </div>
+                `;
+                // Insert it at the top of the white card
+                document.querySelector('.bg-white.rounded.shadow-sm').insertAdjacentHTML('afterbegin', alertHtml);
+            }
+        });
+
+        // ============================================
+        // LOAD PREFERENCES ON PAGE LOAD
+        // ============================================
+        document.addEventListener('DOMContentLoaded', loadPreferences);
+
+        console.log('✅ Notification Preferences page loaded');
+        console.log('📡 Staff Portal API URL:', staffPortalBase + '/api/subscription/subscribe');
+    </script>
+}

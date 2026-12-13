@@ -1,0 +1,181 @@
+﻿@model ApolloSecondaryStudentPortal.Models.ViewModels.NoticeFilterViewModel
+@{
+    ViewData["Title"] = "Notices";
+}
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h1 class="display-4 text-white animated slideInDown mb-4">Notices</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="~/school/index.html" class="text-white">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Notices</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+<!-- Notifications Preferences Banner -->
+<div class="container-xxl">
+    <div class="container">
+        <div class="row wow fadeInUp" data-wow-delay="0.1s">
+            <div class="col-12">
+                <div class="bg-primary text-white p-4 rounded shadow-sm mb-4 d-flex flex-wrap align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width:50px;height:50px;">
+                            <i class="fas fa-bell fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-white mb-0 fw-bold">🔔 Stay Updated</h5>
+                            <p class="text-white-50 mb-0 small">Get notifications for important school updates</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-2 mt-sm-0">
+                        <!-- FIXED PATH HERE -->
+                        <a href="~/Home/NotificationPreferences" class="btn btn-light text-primary fw-semibold px-4 py-2" style="border-radius:8px;">
+                            <i class="fas fa-cog me-2"></i>Manage Preferences
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notices Section Start -->
+<div class="container-xxl py-6">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h6 class="text-primary text-uppercase mb-2">Announcements</h6>
+            <h1 class="display-6 mb-4">Important School Notices</h1>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close alert"></button>
+            </div>
+        }
+
+        <!-- Filter Form -->
+        <div class="bg-light rounded p-4 mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <form method="get" asp-action="Index">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-3">
+                        <label for="category" class="form-label fw-semibold">Category</label>
+                        <select id="category" name="category" class="form-select border-0" aria-label="Filter by category">
+                            <option value="">All Categories</option>
+                            @foreach (var c in Model.AvailableCategories)
+                            {
+                                <option value="@c" selected="@(Model.Category == c ? "selected" : null)">@c</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="importance" class="form-label fw-semibold">Filter</label>
+                        <select id="importance" name="importance" class="form-select border-0" aria-label="Filter by importance">
+                            <option value="" selected="@(Model.Importance == null ? "selected" : null)">All Notices</option>
+                            <option value="important" selected="@(Model.Importance == "important" ? "selected" : null)">Important Only</option>
+                            <option value="normal" selected="@(Model.Importance == "normal" ? "selected" : null)">Normal Only</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="sort" class="form-label fw-semibold">Sort</label>
+                        <select id="sort" name="sort" class="form-select border-0" aria-label="Sort order">
+                            <option value="latest" selected="@(Model.Sort != "oldest" ? "selected" : null)">Latest First</option>
+                            <option value="oldest" selected="@(Model.Sort == "oldest" ? "selected" : null)">Oldest First</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1 py-3">
+                            <i class="fa fa-search me-1" aria-hidden="true"></i> Search
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary py-3" title="Clear filters" aria-label="Clear filters">
+                            <i class="fa fa-times" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Results -->
+        @if (!Model.Results.Any())
+        {
+            <div class="text-center py-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary mb-4 rounded-circle"
+                     style="width:80px;height:80px;">
+                    <i class="fa fa-bell-slash fa-2x text-white" aria-hidden="true"></i>
+                </div>
+                <h4 class="text-muted">No notices found</h4>
+                <p class="text-muted mb-0">Try adjusting your filters above.</p>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-4 wow fadeInUp" data-wow-delay="0.1s">
+                Showing <strong>@Model.Results.Count</strong> notice@(Model.Results.Count == 1 ? "" : "s")
+            </p>
+
+            <div class="list-group wow fadeInUp" data-wow-delay="0.1s">
+                @foreach (var notice in Model.Results)
+                {
+                    <div class="list-group-item list-group-item-action p-4 mb-3 border-0 shadow-sm rounded">
+                        <div class="d-flex w-100 justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                @if (notice.IsImportant)
+                                {
+                                    <span class="badge text-white px-3 py-2" style="background-color:var(--primary);">
+                                        <i class="fa fa-exclamation-circle me-1" aria-hidden="true"></i>Important
+                                    </span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(notice.Category))
+                                {
+                                    <span class="badge bg-light text-dark border px-3 py-2">@notice.Category</span>
+                                }
+                                <h5 class="mb-0 @(notice.IsImportant ? "text-danger fw-bold" : "fw-bold")">
+                                    @notice.Title
+                                </h5>
+                            </div>
+                            <small class="text-muted ms-3 text-nowrap">
+                                <i class="far fa-calendar me-1" aria-hidden="true"></i>
+                                @notice.PublishedDate.ToString("dd MMM yyyy")
+                            </small>
+                        </div>
+
+                        <p class="mb-3 text-muted">
+                            @(notice.Content.Length > 200
+                                ? notice.Content[..200] + "..."
+                                : notice.Content)
+                        </p>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a asp-action="Detail" asp-route-rowKey="@notice.RowKey"
+                               class="btn btn-sm btn-outline-primary py-2 px-3">
+                                <i class="fa fa-eye me-1" aria-hidden="true"></i>Read More
+                            </a>
+                            @if (notice.HasAttachment)
+                            {
+                                <a asp-action="Download" asp-route-rowKey="@notice.RowKey"
+                                   class="btn btn-sm btn-primary py-2 px-3"
+                                   aria-label="Download attachment for @notice.Title"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <i class="fa fa-download me-1" aria-hidden="true"></i>Attachment
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</div>
+<!-- Notices Section End -->

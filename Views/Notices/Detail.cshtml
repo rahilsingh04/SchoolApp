@@ -1,0 +1,148 @@
+@model ApolloSecondaryStudentPortal.Models.ViewModels.NoticeViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    .notice-section {
+        background-color: #f4f7f6;
+        padding: 3rem 0 4rem;
+    }
+
+    .notice-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+        overflow: hidden;
+    }
+
+        /* Coloured accent strip on top of the card */
+        .notice-card .accent {
+            height: 6px;
+            background: var(--primary);
+        }
+
+            .notice-card .accent.important {
+                background: #dc3545;
+            }
+
+    .notice-title {
+        color: #122259;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        line-height: 1.3;
+        word-break: break-word;
+    }
+
+    .notice-content {
+        font-size: 1.05rem;
+        color: #333;
+        line-height: 1.85;
+        text-align: left;
+        white-space: pre-wrap; /* keeps line breaks from the database */
+        word-break: break-word;
+    }
+
+    /* Long titles in the breadcrumb get truncated with ... */
+    .breadcrumb-item.truncate-title {
+        max-width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<!-- Page Header Start (same as Index so the background image shows) -->
+<div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h1 class="display-4 text-white animated slideInDown mb-4">Notice</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="/school/index.html" class="text-white">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-white">Notices</a></li>
+                <li class="breadcrumb-item text-white active truncate-title" aria-current="page">@Model.Title</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+<!-- Notice Content Start -->
+<div class="notice-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+
+                <div class="card notice-card wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="accent @(Model.IsImportant ? "important" : "")"></div>
+
+                    <div class="p-4 p-md-5">
+
+                        <!-- Badges -->
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            @if (Model.IsImportant)
+                            {
+                                <span class="badge text-white px-3 py-2" style="background-color:#dc3545;">
+                                    <i class="fa fa-exclamation-circle me-1" aria-hidden="true"></i>Important
+                                </span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Category))
+                            {
+                                <span class="badge bg-light text-dark border px-3 py-2">@Model.Category</span>
+                            }
+                        </div>
+
+                        <!-- Title -->
+                        <h1 class="notice-title fw-bold mb-3">@Model.Title</h1>
+
+                        <!-- Meta -->
+                        <div class="d-flex gap-4 text-muted mb-4 border-bottom pb-3 small flex-wrap">
+                            <span>
+                                <i class="far fa-calendar me-2" aria-hidden="true"></i>Published: @Model.PublishedDate.ToString("dd MMMM yyyy")
+                            </span>
+                            @if (Model.ExpiryDate.HasValue)
+                            {
+                                <span>
+                                    <i class="far fa-clock me-2" aria-hidden="true"></i>Expires: @Model.ExpiryDate.Value.ToString("dd MMMM yyyy")
+                                </span>
+                            }
+                        </div>
+
+                        <!-- Content (kept on one line so pre-wrap doesn't add indentation) -->
+                        <div class="notice-content mb-4">@Model.Content</div>
+
+                        <!-- Attachment -->
+                        @if (Model.HasAttachment)
+                        {
+                            <div class="bg-light rounded p-3 p-md-4 d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 border">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                         style="width:50px;height:50px;">
+                                        <i class="fa fa-paperclip fa-lg" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Attachment</div>
+                                        <small class="text-muted text-break">@Model.FileName</small>
+                                    </div>
+                                </div>
+                                <a asp-action="Download" asp-route-rowKey="@Model.RowKey"
+                                   class="btn btn-primary py-2 px-4"
+                                   target="_blank" rel="noopener noreferrer">
+                                    <i class="fa fa-download me-2" aria-hidden="true"></i>Download
+                                </a>
+                            </div>
+                        }
+
+                        <!-- Back -->
+                        <div class="pt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-primary py-2 px-4 fw-semibold">
+                                <i class="fa fa-arrow-left me-2" aria-hidden="true"></i>Back to Notices
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Notice Content End -->

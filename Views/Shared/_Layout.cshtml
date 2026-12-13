@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 />
+    <title>@ViewData["Title"] - Apollo Secondary School</title>
+    <meta name="description" content="Apollo Secondary School official website">
+    <meta name="theme-color" content="#274c77">
+
+    <!-- ============================================
+         PWA META TAGS
+         ============================================ -->
+    <link rel="manifest" href="~/manifest.json" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Apollo School" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="~/icons/icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="~/icons/icon-512x512.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="~/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="~/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap & Styles -->
+    <link href="~/school/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/school/css/style.css" rel="stylesheet" asp-append-version="true" />
+
+    <!-- Page-specific CSS -->
+    @await RenderSectionAsync("Styles", required: false)
+
+    <style>
+        /* ── Reset & Base ── */
+        :root {
+            --primary: #274c77;
+            --secondary: #6096ba;
+            --light: #e7ecef;
+            --dark: #1b3552;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background-color: #ffffff;
+            font-family: 'Work Sans', sans-serif;
+            color: #333;
+        }
+
+        /* ── Utility ── */
+        .py-6 {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+
+        .mt-6 {
+            margin-top: 6rem;
+        }
+
+        .my-6 {
+            margin-top: 6rem;
+            margin-bottom: 6rem;
+        }
+
+        /* ── Bootstrap colour overrides ── */
+        .text-primary {
+            color: var(--primary) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--primary) !important;
+        }
+
+        .text-light {
+            color: var(--light) !important;
+        }
+
+        .bg-dark {
+            background-color: var(--dark) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background-color: #1b3552 !important;
+                border-color: #1b3552 !important;
+            }
+
+        .btn-outline-primary {
+            color: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+
+            .btn-outline-primary:hover {
+                background-color: var(--primary) !important;
+                color: #fff !important;
+            }
+
+        /* ── Topbar ticker ── */
+        .topbar-wrapper-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .topbar-wrapper {
+            display: flex;
+            width: 200%;
+            animation: ticker 25s linear infinite;
+        }
+
+        .topbar-scroll {
+            display: flex;
+            flex-shrink: 0;
+            min-width: 50%;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        @@keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ── Navbar ── */
+        .navbar.sticky-top {
+            top: -100px;
+            transition: .5s;
+        }
+
+        .navbar .navbar-brand, .navbar a.btn {
+            height: 80px;
+        }
+
+        /* Logo image sizing */
+        .navbar-logo {
+            height: 60px !important;
+            max-height: 60px !important;
+            width: auto !important;
+            display: block !important;
+            object-fit: contain;
+        }
+
+        .navbar .navbar-nav .nav-link {
+            margin-right: 30px;
+            padding: 25px 0;
+            color: var(--dark);
+            font-weight: 500;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+            .navbar .navbar-nav .nav-link:hover,
+            .navbar .navbar-nav .nav-link.active {
+                color: var(--primary);
+            }
+
+        .navbar .dropdown-toggle::after {
+            border: none;
+            content: "\f107";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .navbar .nav-item .dropdown-menu {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+            .navbar .nav-item .dropdown-menu .dropdown-item {
+                padding: 10px 20px;
+                color: var(--dark);
+                transition: .3s;
+            }
+
+                .navbar .nav-item .dropdown-menu .dropdown-item:hover {
+                    background-color: var(--primary);
+                    color: white;
+                }
+
+        @@media (max-width: 991.98px) {
+            .navbar .navbar-nav .nav-link {
+                margin-right: 0;
+                padding: 10px 0;
+            }
+
+            .navbar .navbar-nav {
+                border-top: 1px solid #EEEEEE;
+            }
+
+            .navbar-logo {
+                height: 45px !important;
+                max-height: 45px !important;
+            }
+        }
+
+        @@media (min-width: 992px) {
+            .navbar .nav-item .dropdown-menu {
+                display: block;
+                margin-top: 0;
+                top: 150%;
+                opacity: 0;
+                visibility: hidden;
+                transition: .5s;
+            }
+
+            .navbar .nav-item:hover .dropdown-menu {
+                top: 100%;
+                visibility: visible;
+                opacity: 1;
+            }
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            font-weight: 500;
+            transition: .5s;
+            border-radius: 8px;
+        }
+
+        .btn-square {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: normal;
+            border-radius: 8px;
+        }
+
+        .btn-lg-square {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: normal;
+            border-radius: 8px;
+        }
+
+        /* ── Page header ── */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)), url('@Url.Content("~/school/img/Stock%20Images/Home.jpg")') center center no-repeat;
+            background-size: cover;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+        }
+
+            .page-header h1 {
+                font-weight: 700;
+                text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            }
+
+        /* ── Back to top ── */
+        .back-to-top {
+            position: fixed;
+            display: none;
+            right: 30px;
+            bottom: 30px;
+            z-index: 99;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            transition: .3s;
+        }
+
+            .back-to-top:hover {
+                background-color: #1b3552;
+                transform: translateY(-3px);
+            }
+
+        /* ── Footer ── */
+        .footer {
+            margin-bottom: 0 !important;
+        }
+
+            .footer .btn.btn-link {
+                display: block;
+                margin-bottom: 5px;
+                padding: 0;
+                text-align: left;
+                color: var(--light);
+                font-weight: normal;
+                text-transform: capitalize;
+                transition: .3s;
+                text-decoration: none;
+            }
+
+                .footer .btn.btn-link::before {
+                    position: relative;
+                    content: "\f105";
+                    font-family: "Font Awesome 5 Free";
+                    font-weight: 900;
+                    color: var(--light);
+                    margin-right: 10px;
+                }
+
+                .footer .btn.btn-link:hover {
+                    color: var(--primary);
+                    letter-spacing: 1px;
+                    box-shadow: none;
+                }
+
+        /* ── Copyright ── */
+        .copyright {
+            background: #092139;
+            margin: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+            .copyright a {
+                color: var(--primary);
+                text-decoration: none;
+            }
+
+                .copyright a:hover {
+                    color: var(--light);
+                }
+
+        /* ── Responsive ── */
+        @@media (max-width: 768px) {
+            .page-header {
+                min-height: 200px;
+            }
+
+                .page-header h1 {
+                    font-size: 2rem;
+                }
+        }
+
+        @@media (max-width: 576px) {
+            .py-6 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            .mt-6 {
+                margin-top: 3rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ── Print ── */
+        @@media print {
+            .topbar-wrapper-container, .navbar, .page-header, .back-to-top {
+                display: none !important;
+            }
+
+            .container-xxl {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #1b3552; color: white; padding: 15px 20px; z-index: 99999; box-shadow: 0 -2px 20px rgba(0,0,0,0.3);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div style="flex: 1; min-width: 200px;">
+                <i class="fas fa-cookie-bite me-2" style="color: #ffd700;"></i>
+                <span style="font-size: 0.95rem;">We use cookies to improve your experience. By continuing, you agree to our use of cookies.</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="acceptCookies" style="background: #274c77; color: white; border: none; padding: 8px 25px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.3s;">
+                    <i class="fas fa-check me-1"></i> Accept
+                </button>
+                <button id="declineCookies" style="background: transparent; color: #aaa; border: 1px solid #555; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s;">
+                    Decline
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div id="installBanner" style="display:none; background:#274c77; color:white; padding:12px 20px; text-align:center; position:fixed; bottom:0; left:0; right:0; z-index:9999; box-shadow:0 -2px 10px rgba(0,0,0,0.3);">
+        <div style="display:flex; justify-content:center; align-items:center; gap:15px; flex-wrap:wrap; max-width:600px; margin:0 auto;">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <img src="~/icons/icon-72x72.png" alt="Apollo School" style="width:36px;height:36px;border-radius:8px;">
+                <span style="font-weight:500;"><i class="fas fa-mobile-alt me-2"></i>Install Apollo School App</span>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button id="installBtn" style="background:white;color:#274c77;border:none;padding:8px 24px;border-radius:20px;font-weight:600;cursor:pointer;">Install</button>
+                <button id="dismissInstallBtn" style="background:transparent;color:rgba(255,255,255,0.7);border:none;cursor:pointer;font-size:20px;padding:0 10px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark text-light p-0">
+        <div class="topbar-wrapper-container">
+            <div class="topbar-wrapper">
+                <div class="topbar-scroll d-flex py-2">
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-bullhorn text-primary me-2" aria-hidden="true"></small>
+                        <small>Welcome to our new website!</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-map-marker-alt text-primary me-2" aria-hidden="true"></small>
+                        <small>55 Collier Avenue, Chatsworth, KwaZulu-Natal, 4092, South Africa</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="far fa-clock text-primary me-2" aria-hidden="true"></small>
+                        <small>Mon - Fri : 07.30 AM - 02.30 PM</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-phone-alt text-primary me-2" aria-hidden="true"></small>
+                        <small>+27 31 401 4964</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <a class="text-light me-3" href="https://www.facebook.com/" aria-label="Visit our Facebook page" title="Facebook">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a class="text-light me-3" href="https://x.com/" aria-label="Visit our X (Twitter) page" title="X (Twitter)">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a class="text-light" href="https://www.instagram.com/" aria-label="Visit our Instagram page" title="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="topbar-scroll d-flex py-2" aria-hidden="true">
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-bullhorn text-primary me-2"></small>
+                        <small>Welcome to our new website!</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-map-marker-alt text-primary me-2"></small>
+                        <small>55 Collier Avenue, Chatsworth, KwaZulu-Natal, 4092, South Africa</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="far fa-clock text-primary me-2"></small>
+                        <small>Mon - Fri : 07.30 AM - 02.30 PM</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <small class="fa fa-phone-alt text-primary me-2"></small>
+                        <small>+27 31 401 4964</small>
+                    </div>
+                    <div class="d-flex align-items-center px-5">
+                        <a class="text-light me-3" href="https://www.facebook.com/" tabindex="-1"><i class="fab fa-facebook-f"></i></a>
+                        <a class="text-light me-3" href="https://x.com/" tabindex="-1"><i class="fab fa-twitter"></i></a>
+                        <a class="text-light" href="https://www.instagram.com/" tabindex="-1"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="~/school/index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
+            <img src="~/school/icons/apollo_secondary_school_logo.jpeg"
+                 alt="Apollo Secondary School Logo"
+                 class="navbar-logo">
+            <h2 class="m-0 ms-2">APOLLO</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="~/school/index.html" class="nav-item nav-link">Home</a>
+                <a href="~/Notices" class="nav-item nav-link">Notices</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Resources</a>
+                    <div class="dropdown-menu fade-down m-0">
+                        <a href="~/PastPapers" class="dropdown-item">Apollo Past Papers</a>
+                        <a href="~/school/governmentpastpapers.html" class="dropdown-item">Government Past Papers</a>
+                    </div>
+                </div>
+                <a href="~/Timetables" class="nav-item nav-link">Timetables</a>
+                <a href="~/school/blog.html" class="nav-item nav-link">Blog's</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">About Us</a>
+                    <div class="dropdown-menu fade-down m-0">
+                        <a href="~/school/staff.html" class="dropdown-item">Staff</a>
+                        <a href="~/school/finance.html" class="dropdown-item">Finance</a>
+                    </div>
+                </div>
+                <a href="~/school/contact.html" class="nav-item nav-link">Contact Us</a>
+
+                <!-- Separated Staff Login Button (Right aligned) -->
+                <div class="nav-item d-flex align-items-center mt-3 mt-lg-0 mb-3 mb-lg-0">
+                    <a href="/staff/Account/Login" target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline-primary px-4 py-2 d-flex align-items-center gap-2 fw-bold"
+                       style="border-radius: 0; border-width: 2px; text-transform: uppercase; font-size: 14px; height: 100%;">
+                        Staff Login
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+    <!-- Main Content -->
+    <main style="margin:0;padding:0;">
+        @RenderBody()
+    </main>
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer mt-6 py-6 wow fadeIn"
+         style="margin-bottom:0 !important;"
+         data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-4">Get In Touch</h4>
+                    <h2 class="text-primary mb-4"><i class="fa fa-school text-white me-2"></i>APOLLO</h2>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>55 Collier Avenue, Chatsworth</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+27 31 401 4964</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>apollosecondary@telkomsa.net</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Quick Links</h4>
+                    <a class="btn btn-link" href="~/school/index.html">Home</a>
+                    <a class="btn btn-link" href="~/Notices">Notices</a>
+                    <a class="btn btn-link" href="~/PastPapers">Past-Papers</a>
+                    <a class="btn btn-link" href="~/Timetables">Timetables</a>
+                    <a class="btn btn-link" href="~/school/staff.html">Staff</a>
+                    <a class="btn btn-link" href="~/school/finance.html">Finance</a>
+                    <a class="btn btn-link" href="~/school/contact.html">Contact Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Useful Links</h4>
+                    <a class="btn btn-link" href="https://www.gov.za/about-sa/school-calendar" target="_blank" rel="noopener noreferrer">
+                        Academic Calendar <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-link" href="https://www.education.gov.za/" target="_blank" rel="noopener noreferrer">
+                        Education Department <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-link" href="https://www.gemschoolwear.com/" target="_blank" rel="noopener noreferrer">
+                        Gems Schoolwear <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-link" href="#" target="_blank" rel="noopener noreferrer">
+                        Tuckshop Menu <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-link" href="https://www.findglocal.com/ZA/Durban/201578616522025/Blue-Security---Durban" target="_blank" rel="noopener noreferrer">
+                        Blue Security <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-link" href="~/PrivacyPolicy" target="_blank" rel="noopener noreferrer">
+                        Privacy Policy <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Follow Us</h4>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-light me-1" href="https://x.com/"
+                           target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn-square btn-outline-light me-1" href="https://www.facebook.com/"
+                           target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn-square btn-outline-light me-1" href="https://www.instagram.com/"
+                           target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright text-light py-4 wow fadeIn"
+         style="margin:0 !important; padding-bottom:1.5rem !important;"
+         data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    &copy; <a href="~/school/index.html">Apollo Secondary School</a>, All Rights Reserved.
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    Designed &amp; Maintained by <a href="#">Apollo Web Team</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Copyright End -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+       aria-label="Back to top" title="Back to top">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/wow/wow.min.js"></script>
+    <script src="~/lib/easing/easing.min.js"></script>
+    <script src="~/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- ============================================
+         FIREBASE SDK - Load before any Firebase code
+         ============================================ -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js"></script>
+
+    <!-- ============================================
+         COOKIE CONSENT
+         ============================================ -->
+    <script>
+        console.log("🍪 Cookie consent script starting...");
+
+        (function() {
+            const cookieConsent = document.getElementById('cookieConsent');
+            const acceptBtn = document.getElementById('acceptCookies');
+            const declineBtn = document.getElementById('declineCookies');
+
+            if (!cookieConsent) {
+                console.error("❌ Cookie consent element not found!");
+                return;
+            }
+
+            if (document.cookie.indexOf('cookiesAccepted=true') !== -1) {
+                console.log("🍪 Cookies already accepted");
+                cookieConsent.style.display = 'none';
+            } else {
+                console.log("🍪 Showing cookie banner");
+                setTimeout(function() {
+                    cookieConsent.style.display = 'block';
+                }, 1000);
+            }
+
+            if (acceptBtn) {
+                acceptBtn.addEventListener('click', function() {
+                    console.log("🍪 User accepted cookies");
+                    document.cookie = 'cookiesAccepted=true; path=/; max-age=' + (365 * 24 * 60 * 60);
+                    cookieConsent.style.display = 'none';
+                });
+            }
+
+            if (declineBtn) {
+                declineBtn.addEventListener('click', function() {
+                    console.log("🍪 User declined cookies");
+                    document.cookie = 'cookiesAccepted=false; path=/; max-age=' + (30 * 24 * 60 * 60);
+                    cookieConsent.style.display = 'none';
+                });
+            }
+        })();
+    </script>
+
+
+    <!-- ============================================
+         PWA INSTALL PROMPT
+         ============================================ -->
+    <script>
+        (function() {
+            let deferredPrompt = null;
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+
+                const installBanner = document.getElementById('installBanner');
+                const installBtn = document.getElementById('installBtn');
+
+                if (installBanner && installBtn) {
+                    if (window.matchMedia('(display-mode: standalone)').matches) {
+                        installBanner.style.display = 'none';
+                        return;
+                    }
+
+                    if (localStorage.getItem('installBannerDismissed') === 'true') {
+                        installBanner.style.display = 'none';
+                        return;
+                    }
+
+                    installBanner.style.display = 'block';
+
+                    const newInstallBtn = installBtn.cloneNode(true);
+                    installBtn.parentNode.replaceChild(newInstallBtn, installBtn);
+
+                    newInstallBtn.addEventListener('click', function() {
+                        if (deferredPrompt) {
+                            deferredPrompt.prompt();
+                            deferredPrompt.userChoice.then((choiceResult) => {
+                                if (choiceResult.outcome === 'accepted') {
+                                    console.log('✅ User accepted the install prompt');
+                                    installBanner.style.display = 'none';
+                                } else {
+                                    console.log('❌ User dismissed the install prompt');
+                                }
+                                deferredPrompt = null;
+                            });
+                        }
+                    });
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                console.log('✅ PWA was installed');
+                const installBanner = document.getElementById('installBanner');
+                if (installBanner) {
+                    installBanner.style.display = 'none';
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const dismissBtn = document.getElementById('dismissInstallBtn');
+                if (dismissBtn) {
+                    dismissBtn.addEventListener('click', function() {
+                        const installBanner = document.getElementById('installBanner');
+                        if (installBanner) {
+                            installBanner.style.display = 'none';
+                            localStorage.setItem('installBannerDismissed', 'true');
+                        }
+                    });
+                }
+
+                // Back to top
+                $(window).scroll(function() {
+                    if ($(this).scrollTop() > 300) {
+                        $('.back-to-top').fadeIn('slow');
+                    } else {
+                        $('.back-to-top').fadeOut('slow');
+                    }
+                });
+                $('.back-to-top').click(function() {
+                    $('html, body').animate({ scrollTop: 0 }, 1500, 'easeInOutExpo');
+                    return false;
+                });
+            });
+        })();
+    </script>
+
+    <!-- ============================================
+         PAGE-SPECIFIC SCRIPTS
+         ============================================ -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
